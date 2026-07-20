@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-electron/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.vite/
+referencias/
+.env
+.env.*
+!.env.example
+referencias/
+.env
+.env.*
+!.env.example

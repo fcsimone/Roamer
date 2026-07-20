@@ -1,0 +1,316 @@
+:root {
+  color: #f3eadc;
+  background: #090c1d;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid #ffd49a;
+  outline-offset: 4px;
+}
+
+.app-shell,
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.topbar {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem clamp(1.2rem, 3vw, 3rem);
+  pointer-events: none;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 14px rgb(0 0 0 / 55%);
+}
+
+.wordmark-mark {
+  display: grid;
+  width: 2.05rem;
+  height: 2.05rem;
+  place-items: center;
+  border: 1px solid rgb(255 214 166 / 58%);
+  border-radius: 50%;
+  color: #ffd6a6;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.restart {
+  padding: 0.65rem 1rem;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 999px;
+  background: rgb(8 10 24 / 68%);
+  cursor: pointer;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  pointer-events: auto;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+}
+
+.restart:hover {
+  border-color: #ffd6a6;
+}
+
+.welcome {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  padding: clamp(5rem, 8vh, 7rem) clamp(1.2rem, 7vw, 7.5rem) 2rem;
+  background:
+    linear-gradient(90deg, rgb(7 9 24 / 94%) 0%, rgb(10 12 30 / 82%) 43%, rgb(10 12 30 / 24%) 72%, transparent),
+    linear-gradient(0deg, rgb(7 9 24 / 48%), transparent 45%);
+}
+
+.welcome-card {
+  width: min(31rem, 100%);
+  animation: arrive 700ms cubic-bezier(.22, .9, .34, 1) both;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: #d28e72;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.welcome h1,
+.fallback h1 {
+  margin: 0;
+  color: #fff5e7;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 7vw, 5.7rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+}
+
+.intro {
+  max-width: 29rem;
+  margin: 1.7rem 0;
+  color: #c6c3d1;
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.controls-list {
+  display: grid;
+  max-width: 27rem;
+  margin: 0 0 1.6rem;
+  border-top: 1px solid rgb(255 255 255 / 13%);
+}
+
+.controls-list div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: center;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 13%);
+}
+
+.controls-list dt {
+  color: #ffd6a6;
+  font-family: ui-monospace, "Cascadia Code", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.controls-list dd {
+  margin: 0;
+  color: #aaa8b7;
+  font-size: 0.86rem;
+}
+
+.enter,
+.fallback button {
+  display: inline-flex;
+  min-height: 3.2rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: 0.8rem 1.1rem 0.8rem 1.35rem;
+  border: 1px solid #df9b76;
+  border-radius: 0;
+  background: #c66e58;
+  box-shadow: 0 12px 35px rgb(142 57 51 / 28%);
+  color: #150e16;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.enter:hover,
+.fallback button:hover {
+  background: #e0926f;
+  transform: translateY(-2px);
+}
+
+.enter span {
+  font-size: 1.35rem;
+  line-height: 0;
+}
+
+.fine-print {
+  margin: 0.8rem 0 0;
+  color: #777686;
+  font-size: 0.72rem;
+}
+
+.hint {
+  position: absolute;
+  z-index: 3;
+  bottom: 1.5rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 999px;
+  background: rgb(7 9 22 / 78%);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 25%);
+  color: #dad7dd;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  transform: translateX(-50%);
+  backdrop-filter: blur(12px);
+}
+
+.status-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #e4a26d;
+  box-shadow: 0 0 0 4px rgb(228 162 109 / 13%);
+}
+
+.hint--locked .status-dot {
+  background: #7da99d;
+}
+
+.crosshair {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border: 1px solid rgb(255 255 255 / 76%);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgb(0 0 0 / 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.fallback {
+  display: grid;
+  min-height: 100%;
+  align-content: center;
+  justify-items: start;
+  padding: clamp(2rem, 8vw, 8rem);
+  background: radial-gradient(circle at 80% 20%, #252a51, #090c1d 58%);
+}
+
+.fallback h1 {
+  max-width: 13ch;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+}
+
+.fallback > p:not(.eyebrow) {
+  max-width: 38rem;
+  margin: 1.5rem 0;
+  color: #c6c3d1;
+  line-height: 1.65;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  .welcome {
+    align-items: end;
+    padding-bottom: 2rem;
+    background: linear-gradient(0deg, rgb(7 9 24 / 98%) 8%, rgb(8 10 25 / 75%) 70%, rgb(8 10 25 / 34%));
+  }
+
+  .welcome h1 {
+    font-size: clamp(2.8rem, 15vw, 4.5rem);
+  }
+
+  .intro {
+    margin: 1.2rem 0;
+  }
+
+  .controls-list div {
+    padding: 0.55rem 0;
+  }
+
+  .fine-print {
+    max-width: 19rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
