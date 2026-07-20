@@ -1,7 +1,5 @@
 # Roamer
 
-Roamer é uma experiência web 3D em primeira pessoa ambientada em um escritório noturno inspirado nos anos 90. A V0 entrega o graybox navegável: sala, mobiliário essencial, controles de teclado e mouse e colisões.
-
 ## Requisitos
 
 - Node.js 22 ou superior (Node.js 24 LTS recomendado)
